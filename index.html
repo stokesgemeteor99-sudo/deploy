@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7ooModdss Database</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            line-height: 1.6;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            object-fit: cover;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 32px;
+            color: #202124;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 400;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            background: #1557b0;
+        }
+
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 400;
+            color: #202124;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-section {
+            position: relative;
+        }
+
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            object-fit: cover;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 48px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 16px;
+            min-width: 200px;
+            display: none;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .profile-info {
+            font-size: 14px;
+            color: #5f6368;
+            margin-bottom: 8px;
+        }
+
+        .main-content {
+            padding: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .add-token-section {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        .add-token-section h2 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #202124;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 400;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        .submit-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1557b0;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .token-list {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .token-list-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #e8eaed;
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+        }
+
+        .token-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .token-item:hover {
+            background: #f8f9fa;
+        }
+
+        .token-item:last-child {
+            border-bottom: none;
+        }
+
+        .token-info {
+            flex: 1;
+            min-width: 0;
+            margin-right: 16px;
+        }
+
+        .token-text {
+            font-size: 13px;
+            color: #202124;
+            word-break: break-all;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .token-status {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .token-status.allowed {
+            color: #137333;
+        }
+
+        .token-status.denied {
+            color: #d93025;
+        }
+
+        .delete-btn {
+            background: #ea4335;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background: #b3261e;
+        }
+
+        .empty-state {
+            padding: 48px 24px;
+            text-align: center;
+            color: #5f6368;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+            padding: 20px;
+        }
+
+        .popup.show {
+            display: flex;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .popup-content p {
+            font-size: 16px;
+            color: #202124;
+            margin-bottom: 20px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .popup-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .popup-btn.primary {
+            background: #1a73e8;
+            color: white;
+        }
+
+        .popup-btn.primary:hover {
+            background: #1557b0;
+        }
+
+        .popup-btn.danger {
+            background: #ea4335;
+            color: white;
+        }
+
+        .popup-btn.danger:hover {
+            background: #b3261e;
+        }
+
+        .popup-btn.secondary {
+            background: #f8f9fa;
+            color: #5f6368;
+            border: 1px solid #dadce0;
+        }
+
+        .popup-btn.secondary:hover {
+            background: #e8f0fe;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1a73e8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 32px 24px;
+            }
+
+            .header {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .add-token-section {
+                padding: 20px;
+            }
+
+            .token-item {
+                padding: 10px 16px;
+            }
+
+            .token-text {
+                font-size: 12px;
+            }
+
+            .delete-btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-title {
+                font-size: 20px;
+            }
+
+            .token-text {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <img src="https://github.com/Joodev65.png" alt="Profile Image" class="login-image">
+            <h2 class="login-title">7ooModdss Database</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="header">
+            <h1 class="logo">7ooModdss Database</h1>
+            <div class="profile-section">
+                <img src="https://github.com/Joodev65.png" alt="Profile Image" class="profile-img" onclick="toggleProfileDropdown()">
+                <div class="profile-dropdown">
+                    <div class="profile-info">
+                        <p>Role: Admin</p>
+                        <p>IP: <span id="userIP"></span></p>
+                        <p>Battery: <span id="batteryLevel"></span>%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="add-token-section">
+                <h2>Add Token</h2>
+                <form id="addTokenForm">
+                    <div class="form-group">
+                        <label for="token">Token Bot Telegram</label>
+                        <input type="text" id="token" name="token" required placeholder="Enter bot token">
+                    </div>
+                    <button type="submit" class="submit-btn">Add Token</button>
+                </form>
+            </div>
+
+            <div class="token-list">
+                <div class="token-list-header">Registered Tokens</div>
+                <div id="tokenListContainer">
+                    <div class="empty-state">
+                        <p>No tokens registered yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="accessDeniedPopup">
+        <div class="popup-content">
+            <p>Anda Tidak Memiliki Akses Untuk Website Ini, Buy Akses</p>
+            <div class="popup-buttons">
+                <button class="popup-btn primary" onclick="window.open('https://t.me/Jcodelvst4r', '_blank')">Developer</button>
+                <button class="popup-btn secondary" onclick="hidePopup('accessDeniedPopup')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="tokenPermissionPopup">
+        <div class="popup-content">
+            <p>Izinkan Token Bot Ini Untuk Pairing Ke WhatsApp?</p>
+            <div class="popup-buttons">
+                <button class="popup-btn primary" onclick="allowToken()">Accept</button>
+                <button class="popup-btn secondary" onclick="denyToken()">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="deleteConfirmPopup">
+        <div class="popup-content">
+            <p>Apakah Anda yakin ingin menghapus token ini?</p>
+            <div class="popup-buttons">
+                <button class="popup-btn danger" onclick="confirmDelete()">Delete</button>
+                <button class="popup-btn secondary" onclick="hidePopup('deleteConfirmPopup')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="loadingPopup">
+        <div class="popup-content">
+            <div class="loading"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+    </div>
+
+    <script>
+        let currentToken = '';
+        let tokenToDelete = '';
+        let userIP = '';
+        
+        const githubConfig = {
+            token: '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',
+            owner: 'Joodev65',
+            repo: 'lucifr',
+            filePath: 'security.json'
+        };
+
+        const NOTIFICATION_BOT_TOKEN = '7504240304:AAFRZ1n9k0Q8wiCr0zLNUojAHqGwfwp15-k';
+        const NOTIFICATION_CHAT_ID = '7469705678';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showDashboard();
+            }
+
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('addTokenForm').addEventListener('submit', handleAddToken);
+            
+            updateBatteryLevel();
+            getUserIP();
+            loadTokens();
+        });
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'joo' && password === 'fzx team') {
+                const allowedIPs = await fetchAllowedIPs();
+                if (allowedIPs.includes(userIP)) {
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('loginTime', new Date().toISOString());
+                    showDashboard();
+                } else {
+                    showPopup('accessDeniedPopup');
+                }
+            } else {
+                showPopup('accessDeniedPopup');
+            }
+        }
+
+        function showDashboard() {
+            document.querySelector('.login-container').style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'block';
+            loadTokens();
+        }
+
+        async function fetchAllowedIPs() {
+            try {
+                const response = await fetch(`https://raw.githubusercontent.com/Joodev65/lucifr/refs/heads/main/security.json`);
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error fetching allowed IPs:', error);
+                return [];
+            }
+        }
+
+        async function getUserIP() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                userIP = data.ip;
+                document.getElementById('userIP').textContent = userIP;
+            } catch (error) {
+                console.error('Error fetching user IP', error);
+                userIP = 'Unknown';
+                document.getElementById('userIP').textContent = userIP;
+            }
+        }
+
+        async function updateBatteryLevel() {
+            if ('getBattery' in navigator) {
+                try {
+                    const battery = await navigator.getBattery();
+                    document.getElementById('batteryLevel').textContent = Math.round(battery.level * 100);
+                    battery.addEventListener('levelchange', () => {
+                        document.getElementById('batteryLevel').textContent = Math.round(battery.level * 100);
+                    });
+                } catch (error) {
+                    console.error('Error getting battery level:', error);
+                    document.getElementById('batteryLevel').textContent = 'Unknown';
+                }
+            } else {
+                document.getElementById('batteryLevel').textContent = 'Unknown';
+            }
+        }
+
+        function toggleProfileDropdown() {
+            document.querySelector('.profile-dropdown').classList.toggle('show');
+        }
+
+        async function loadTokens() {
+            showLoading('Loading tokens...');
+            try {
+                const response = await fetch(`https://raw.githubusercontent.com/Joodev65/lucifr/refs/heads/main/security.json`);
+                const data = await response.json();
+                
+                const container = document.getElementById('tokenListContainer');
+                
+                if (Object.keys(data).length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <p>No tokens registered yet</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = Object.entries(data).map(([token, allowed]) => `
+                        <div class="token-item">
+                            <div class="token-info">
+                                <div class="token-text">${token}</div>
+                                <div class="token-status ${allowed ? 'allowed' : 'denied'}">
+                                    ${allowed ? 'Allowed' : 'Denied'}
+                                </div>
+                            </div>
+                            <button class="delete-btn" onclick="deleteToken('${token}')">Delete</button>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading tokens:', error);
+                document.getElementById('tokenListContainer').innerHTML = `
+                    <div class="empty-state">
+                        <p>Error loading tokens</p>
+                    </div>
+                `;
+            }
+            hideLoading();
+        }
+
+        async function handleAddToken(e) {
+            e.preventDefault();
+            currentToken = document.getElementById('token').value;
+            showPopup('tokenPermissionPopup');
+        }
+
+        async function allowToken() {
+            hidePopup('tokenPermissionPopup');
+            showLoading('Adding token...');
+            
+            try {
+                const message = `IP ${userIP} Baru Saja Menambahkan Token ${currentToken} Ke Dalam Database, Apakah Ini Anda?`;
+                await sendTelegramNotification(message);
+                
+                await updateGitHubDatabase(currentToken, true);
+                
+                await loadTokens();
+                
+                document.getElementById('addTokenForm').reset();
+                
+                alert('Token added successfully!');
+            } catch (error) {
+                console.error('Error allowing token:', error);
+                alert('Error adding token. Please try again.');
+            }
+            
+            hideLoading();
+        }
+
+        async function denyToken() {
+            hidePopup('tokenPermissionPopup');
+            showLoading('Processing...');
+            
+            try {
+                await updateGitHubDatabase(currentToken, false);
+                
+                await loadTokens();
+                
+                document.getElementById('addTokenForm').reset();
+                
+                alert('Token denied successfully!');
+            } catch (error) {
+                console.error('Error denying token:', error);
+                alert('Error processing token. Please try again.');
+            }
+            
+            hideLoading();
+        }
+
+        function deleteToken(token) {
+            tokenToDelete = token;
+            showPopup('deleteConfirmPopup');
+        }
+
+        async function confirmDelete() {
+            hidePopup('deleteConfirmPopup');
+            showLoading('Deleting token...');
+            
+            try {
+                const response = await fetch(`https://raw.githubusercontent.com/Joodev65/lucifr/refs/heads/main/security.json`);
+                const data = await response.json();
+                
+                delete data[tokenToDelete];
+                
+                await updateGitHubFile(data);
+                
+                await loadTokens();
+                
+                alert('Token deleted successfully!');
+            } catch (error) {
+                console.error('Error deleting token:', error);
+                alert('Error deleting token. Please try again.');
+            }
+            
+            hideLoading();
+        }
+
+        async function updateGitHubDatabase(token, allowed) {
+            try {
+                const response = await fetch(`https://raw.githubusercontent.com/Joodev65/lucifr/refs/heads/main/security.json`);
+                const data = await response.json();
+                
+                data[token] = allowed;
+                
+                await updateGitHubFile(data);
+            } catch (error) {
+                console.error('Error updating GitHub database:', error);
+                throw error;
+            }
+        }
+
+        async function updateGitHubFile(content) {
+            try {
+                // Get current file SHA
+                const getResponse = await fetch(`https://api.github.com/repos/${githubConfig.owner}/${githubConfig.repo}/contents/${githubConfig.filePath}`, {
+                    headers: {
+                        'Authorization': `token ${githubConfig.token}`,
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+                
+                if (!getResponse.ok) {
+                    throw new Error('Failed to get file info from GitHub');
+                }
+                
+                const fileData = await getResponse.json();
+                const sha = fileData.sha;
+                
+                const updateResponse = await fetch(`https://api.github.com/repos/${githubConfig.owner}/${githubConfig.repo}/contents/${githubConfig.filePath}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${githubConfig.token}`,
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Update ${githubConfig.filePath} via 7ooModdss Database`,
+                        content: btoa(JSON.stringify(content, null, 2)),
+                        sha: sha
+                    })
+                });
+                
+                if (!updateResponse.ok) {
+                    throw new Error('Failed to update file on GitHub');
+                }
+                
+                return updateResponse.json();
+            } catch (error) {
+                console.error('Error updating GitHub file:', error);
+                throw error;
+            }
+        }
+
+        async function sendTelegramNotification(message) {
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${NOTIFICATION_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: NOTIFICATION_CHAT_ID,
+                        text: message
+                    })
+                });
+                return response.json();
+            } catch (error) {
+                console.error('Error sending Telegram notification:', error);
+            }
+        }
+
+        function showLoading(text) {
+            document.getElementById('loadingText').textContent = text;
+            showPopup('loadingPopup');
+        }
+
+        function hideLoading() {
+            hidePopup('loadingPopup');
+        }
+
+        function showPopup(popupId) {
+            document.getElementById(popupId).classList.add('show');
+        }
+
+        function hidePopup(popupId) {
+            document.getElementById(popupId).classList.remove('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('popup')) {
+                e.target.classList.remove('show');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.profile-section')) {
+                document.querySelector('.profile-dropdown').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
